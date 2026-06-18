@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Task List</title>
+</head>
+<body>
+
+<input id="taskInput" placeholder="Нове завдання">
+<button id="addBtn">Додати</button>
+
+<ul id="taskList"></ul>
+
+<script>
+const addBtn = document.getElementById("addBtn");
+const taskInput = document.getElementById("taskInput");
+const taskList = document.getElementById("taskList");
+
+addBtn.addEventListener("click", () => {
+    const text = taskInput.value.trim();
+
+    if (!text) return;
+
+    const li = document.createElement("li");
+    li.textContent = text;
+
+    taskList.appendChild(li);
+
+    taskInput.value = "";
+});
+
+taskList.addEventListener("click", (event) => {
+    if (event.target.tagName === "LI") {
+        event.target.remove();
+    }
+});
+</script>
+
+</body>
+</html>
